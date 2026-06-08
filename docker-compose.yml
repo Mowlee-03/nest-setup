@@ -1,0 +1,26 @@
+version: '3.9'
+
+services:
+  gcam_client_backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: gcam_client_backend
+
+    restart: always
+
+    ports:
+      - "3001:4000"
+    # expose:
+    #   - "4000"
+
+    env_file:
+      - .env
+
+    # networks:
+    #   - nginx_network
+
+# networks:
+#   nginx_network:
+#     external: true
